@@ -30,7 +30,9 @@ namespace ScriptLoader
             var ctx = CreateContext(reporter);
             ctx.Settings.SourceFiles.Clear();
 
-            var i = 0;
+            // Mono.CSharp's Location resolves file indices with `source_list[file - 1]`,
+            // so source files must be numbered starting from 1 instead of 0.
+            var i = 1;
 
             SeekableStreamReader GetFile(SourceFile file)
             {
